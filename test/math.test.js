@@ -1,9 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert');
-const { subtract } = require('../src/math');
-
-const { add } = require('../src/math');
-const { multiply } = require('../src/math');
+const { add, subtract, multiply } = require('../src/math');
 test('add', () => assert.strictEqual(add(2, 3), 5));
 
 test('multiply', () => {
