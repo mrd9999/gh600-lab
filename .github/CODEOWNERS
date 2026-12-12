@@ -1,0 +1,4 @@
+# Last matching pattern wins: keep the catch-all first, specific paths after.
+*                   @mrd9999
+/.github/workflows/ @mrd9999
+/infra/             @mrd9999

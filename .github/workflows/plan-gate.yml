@@ -1,0 +1,20 @@
+name: Plan Gate
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+permissions:
+  contents: read
+jobs:
+  plan-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check PR has a Plan section
+        env:
+          BODY: ${{ github.event.pull_request.body }}   # đưa qua env, không chèn thẳng vào script
+        run: |
+          if printf '%s' "$BODY" | grep -q '^## Plan'; then
+            echo "Plan found"
+          else
+            echo "::error::PR description must contain a '## Plan' section"
+            exit 1
+          fi
