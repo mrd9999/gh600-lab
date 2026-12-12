@@ -10,7 +10,6 @@
   "scripts": {
     "test": "node --test"
   },
-
   "keywords": [],
   "author": "",
   "license": "ISC"
