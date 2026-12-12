@@ -1,0 +1,60 @@
+name: Plan and deploy
+on:
+  workflow_dispatch:
+    inputs:
+      risk:
+        type: choice
+        options: [low, high]
+        default: low
+
+permissions:
+  contents: read                     # mặc định toàn workflow: chỉ đọc
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false          # deploy xếp hàng, không cắt ngang
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      risk: ${{ steps.p.outputs.risk }}
+    steps:
+      - id: p
+        env:
+          RISK: ${{ inputs.risk }}
+        run: |
+          echo "{\"risk\":\"$RISK\"}" > plan.json
+          echo "risk=$RISK" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: plan
+          path: plan.json
+
+  deploy_auto:                        # rủi ro thấp: chạy luôn
+    needs: plan
+    if: needs.plan.outputs.risk == 'low'
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Auto deploy"
+
+  deploy_gated:                       # rủi ro cao: chờ người duyệt
+    needs: plan
+    if: needs.plan.outputs.risk != 'low'
+    environment: production
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }}
+        run: echo "Deploying. Token length = ${#DEPLOY_TOKEN}"
+
+  report:
+    needs: plan
+    runs-on: ubuntu-latest
+    # permissions:                    # bước 2 mới bỏ comment 2 dòng này
+    #   issues: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          RISK: ${{ needs.plan.outputs.risk }}
+        run: gh issue create --repo "$GITHUB_REPOSITORY" --title "Deploy report" --body "risk=$RISK"
