@@ -1,0 +1,23 @@
+name: "Copilot Setup Steps"
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/copilot-setup-steps.yml
+  pull_request:
+    paths:
+      - .github/workflows/copilot-setup-steps.yml
+
+jobs:
+  copilot-setup-steps:        # BẮT BUỘC đúng tên này
+    runs-on: ubuntu-latest
+    timeout-minutes: 15       # tối đa 59
+    permissions:
+      contents: read          # quyền thấp nhất đủ dùng
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "24"
+          cache: "npm"
+      - run: npm ci
