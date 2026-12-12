@@ -51,8 +51,8 @@ jobs:
   report:
     needs: plan
     runs-on: ubuntu-latest
-    # permissions:                    # bước 2 mới bỏ comment 2 dòng này
-    #   issues: write
+    permissions:                    # bước 2 mới bỏ comment 2 dòng này
+      issues: write
     steps:
       - env:
           GH_TOKEN: ${{ github.token }}
