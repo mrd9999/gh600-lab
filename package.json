@@ -1,0 +1,17 @@
+{
+  "name": "gh-600",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs",
+    "test": "test"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}
