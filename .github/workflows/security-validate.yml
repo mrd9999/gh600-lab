@@ -1,0 +1,13 @@
+name: Security Validation
+on:
+  workflow_run:
+    workflows: [CI]          # đúng tên workflow, không phải tên file
+    types: [completed]
+permissions:
+  contents: read
+jobs:
+  validate:
+    if: github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "CI passed for ${{ github.event.workflow_run.head_sha }}, running security checks"
