@@ -24,6 +24,7 @@ jobs:
     steps:
       - uses: actions/download-artifact@v4
         with: { path: in }
-      - run: jq -s '{inputs: .}' in/*/*.json > plan.json && cat plan.json
+      - run: |
+          jq -s '{inputs: .}' in/*/*.json > plan.json && cat plan.json
       - uses: actions/upload-artifact@v4
         with: { name: plan, path: plan.json }
