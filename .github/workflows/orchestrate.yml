@@ -1,0 +1,29 @@
+name: Multi-agent orchestration
+on: workflow_dispatch
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  spec_analyzer:                       # fan-out
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo '{"agent":"spec_analyzer","findings":["add divide()"]}' > spec.json
+      - uses: actions/upload-artifact@v4
+        with: { name: spec, path: spec.json }
+  risk_reviewer:                       # fan-out
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo '{"agent":"risk_reviewer","risk":"low"}' > risk.json
+      - uses: actions/upload-artifact@v4
+        with: { name: risk, path: risk.json }
+  plan_merger:                         # fan-in
+    needs: [spec_analyzer, risk_reviewer]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: in }
+      - run: jq -s '{inputs: .}' in/*/*.json > plan.json && cat plan.json
+      - uses: actions/upload-artifact@v4
+        with: { name: plan, path: plan.json }
