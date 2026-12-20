@@ -1,0 +1,27 @@
+name: Retry and escalate
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  task:
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write                 # chỉ để tạo issue escalate
+    steps:
+      - name: Flaky task with bounded retry
+        run: |
+          for i in 1 2 3; do
+            echo "Attempt $i"
+            false && exit 0          # giả lập lệnh luôn fail
+            sleep 2
+          done
+          exit 1                     # hết 3 lần thì fail thật
+      - name: Escalate to human
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          gh issue create --repo "$GITHUB_REPOSITORY" \
+            --title "Escalation: task failed after 3 attempts" \
+            --body "Cái gì fail: Flaky task. Đã thử: 3 lần. Bằng chứng: $RUN_URL. Đề xuất: kiểm tra thủ công."
