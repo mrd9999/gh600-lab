@@ -32,8 +32,10 @@ test('divide', () => {
   assert.strictEqual(divide(6, 3), 2);
   assert.strictEqual(divide(-6, 3), -2);
   assert.strictEqual(divide(1, 2), 0.5);
+  assert.strictEqual(divide(0, 3), 0);
 });
 
 test('divide by zero', () => {
   assert.throws(() => divide(1, 0), RangeError);
+  assert.throws(() => divide(1, -0), RangeError);
 });
