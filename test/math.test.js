@@ -1,7 +1,17 @@
 const test = require('node:test');
 const assert = require('node:assert');
-const { add, subtract, multiply, divide } = require('../src/math');
-test('add', () => assert.strictEqual(add(2, 3), 5));
+const { add, subtract, multiply, divide, resolveFloatingPoint } = require('../src/math');
+test('add', () => {
+  assert.strictEqual(add(2, 3), 5);
+  assert.strictEqual(add(0.1, 0.2), 0.3);
+});
+
+test('resolve floating point', () => {
+  assert.strictEqual(resolveFloatingPoint(0.1 + 0.2), 0.3);
+  assert.strictEqual(resolveFloatingPoint(0.1e-20 + 0.2e-20), 0.3e-20);
+  assert.strictEqual(resolveFloatingPoint(Infinity), Infinity);
+  assert.ok(Number.isNaN(resolveFloatingPoint(NaN)));
+});
 
 test('multiply', () => {
   assert.strictEqual(multiply(2, 3), 6);
