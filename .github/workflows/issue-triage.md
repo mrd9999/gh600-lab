@@ -10,7 +10,7 @@ engine: copilot
 timeout-minutes: 10
 safe-outputs:
   add-labels:
-    allowed: [bug, enhancement, question]
+    allowed: [bug, enhancement, question, documentation]
   add-comment:
     max: 1
 ---
