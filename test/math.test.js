@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert');
-const { add, subtract, multiply, divide } = require('../src/math');
+const { add, subtract, multiply, divide, power, modulo } = require('../src/math');
 test('add', () => assert.strictEqual(add(2, 3), 5));
 
 test('multiply', () => {
@@ -38,4 +38,21 @@ test('divide', () => {
 test('divide by zero', () => {
   assert.throws(() => divide(1, 0), RangeError);
   assert.throws(() => divide(1, -0), RangeError);
+});
+
+test('power', () => {
+  assert.strictEqual(power(2, 3), 8);
+  assert.strictEqual(power(-2, 3), -8);
+  assert.strictEqual(power(5, 0), 1);
+});
+
+test('modulo', () => {
+  assert.strictEqual(modulo(7, 3), 1);
+  assert.strictEqual(modulo(-7, 3), -1);
+  assert.strictEqual(modulo(0, 3), 0);
+});
+
+test('modulo by zero', () => {
+  assert.throws(() => modulo(1, 0), RangeError);
+  assert.throws(() => modulo(1, -0), RangeError);
 });
