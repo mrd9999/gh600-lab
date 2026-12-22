@@ -21,7 +21,7 @@ Read issue #${{ github.event.issue.number }} in ${{ github.repository }},
 and read `src/math.js` and `test/math.test.js` for context.
 
 1. Apply exactly **one** label: `bug` (wrong behavior), `enhancement` (new function
-   or change), `question` (question or discussion).
+   or change), `question` (question or discussion), `documentation` (docs or README).
 2. Post one short comment: why you chose the label, the related files, and the
    proposed acceptance criteria (input → expected output).
 
