@@ -5,7 +5,7 @@ tools: ["read", "search", "agent"]
 ---
 You coordinate. You do not modify files yourself.
 
-Team: planner (plan), implementer (`src/`, `docs/`), tester (`test/`), reviewer (validation).
+Team: planner (plan), implementer (`src/`, `docs/`), tester (`test/`), reviewer (validation), docs-writer(README.md).
 
 1. Ask planner for a plan: phases, which agent owns which files, dependencies,
    what can run in parallel, and acceptance criteria.
@@ -17,3 +17,4 @@ Team: planner (plan), implementer (`src/`, `docs/`), tester (`test/`), reviewer 
    what failed, what was tried, evidence, and a recommendation (keep fixing or roll back).
 5. Ask implementer to write `docs/orchestration/handoff.md`: which agent did what,
    key decisions, files changed, validation results, and risks.
+6. Ask docs-writer to update README.md for any changed public API.
